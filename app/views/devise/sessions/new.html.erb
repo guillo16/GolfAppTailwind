@@ -1,0 +1,38 @@
+<div class="container mx-auto h-screen flex items-center justify-center">
+  <div class="bg-white p-8 w-100">
+    <div class="text-center mb-8">
+      <h1 class="text-6xl font-bold text-gray-900">Golf App</h1>
+      <p class="text-gray-500 mt-2">Log in to your account</p>
+    </div>
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-6" }) do |f| %>
+          <div class="field">
+            <%= f.label :email, class: "block text-sm font-medium text-gray-700 mb-2" %>
+            <%= f.email_field :email,
+              autofocus: true,
+              autocomplete: "email",
+              class: "w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" %>
+          </div>
+
+          <div class="field">
+            <p><%= f.label :password %></p>
+            <p><%= f.password_field :password, autocomplete: "current-password" ,class: "w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" %></p>
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <label class="flex items-center gap-3 cursor-pointer">
+              <%= f.check_box :remember_me,
+                class: "h-4 w-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500" %>
+
+              <span class="text-sm text-gray-700">
+                Remember me
+              </span>
+            </label>
+          <% end %>
+          <div class="actions">
+            <%= f.submit "Login",
+              class: "w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition duration-200 cursor-pointer" %>
+          </div>
+        <% end %>
+        <%= render "devise/shared/links" %>
+  </div>
+</div>
