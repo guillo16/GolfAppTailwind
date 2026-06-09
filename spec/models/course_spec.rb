@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Course, type: :model do
-  subject(:course) { build(:course) }
+  let(:course) { build(:course, :with_photo) }
 
   it 'is valid with valid attributes' do
     expect(course).to be_valid
@@ -26,5 +26,12 @@ RSpec.describe Course, type: :model do
 
     expect(course).not_to be_valid
     expect(course.errors[:user]).to include("must exist")
+  end
+
+  it "requires a photo" do
+    course.photo = nil
+
+    expect(course).not_to be_valid
+    expect(course.errors[:photo]).to include("must have at least one photo")
   end
 end

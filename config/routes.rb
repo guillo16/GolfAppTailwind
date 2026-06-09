@@ -10,4 +10,5 @@ Rails.application.routes.draw do
   # root "posts#index"
   root to: "pages#home"
   get 'home', to: "pages#home"
+  resources :courses
 end
