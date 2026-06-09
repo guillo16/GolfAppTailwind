@@ -265,9 +265,9 @@ RSpec.describe "Courses", type: :request do
 
   describe "GET /courses" do
     context "without authentication" do
-      it "redirects to login" do
+      it " not redirects to login" do
         get courses_path
-        expect(response).to redirect_to(new_user_session_path)
+        expect(response).to have_http_status(:ok)
       end
     end
 
@@ -376,6 +376,109 @@ RSpec.describe "Courses", type: :request do
       it "returns unprocessable entity" do
         post courses_path, params: { course: { title: "Ruby on Rails" } }
         expect(response).to have_http_status(:unprocessable_entity)
+      end
+    end
+  end
+
+  describe "PATCH/courses/:id" do
+    let(:course) do
+      create(
+        :course,
+        :with_photo,
+        user: user,
+        title: "Old Title",
+        description: "Old Description"
+      )
+    end
+    context "when not authenticated" do
+      it "redirects to sign in" do
+        patch course_path(course), params: {
+          course: {
+            title: "New Title"
+          }
+        }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    context "when user signed in" do
+      before do
+        sign_in user
+      end
+
+      it "updates the course" do
+        patch course_path(course), params: {
+          course: {
+            title: "New Title",
+            description: "New Description"
+          }
+        }
+
+        course.reload
+
+        expect(course.title).to eq("New Title")
+        expect(course.description).to eq("New Description")
+
+      end
+
+      it "redirect to course show" do
+        patch course_path(course), params: {
+          course: {
+            title: "New Title",
+            description: "New Description"
+          }
+        }
+
+        course.reload
+        expect(response).to redirect_to(course_path(course))
+      end
+    end
+
+    context "when authenticated with invalid attributes" do
+      before do
+        sign_in user
+      end
+
+      it "does not update the course" do
+        patch course_path(course), params: {
+          course: {
+            title: ""
+          }
+        }
+        expect(course.reload.title).to eq("Old Title")
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
+  end
+  describe "DELETE /courses/:id" do
+    context "when user not authenticated" do
+      it "redirects to sign in" do
+        delete course_path(course), params: {
+          course: {
+            title: "New Title"
+          }
+        }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+    context "when user is authenticated " do
+      before do
+        sign_in user
+      end
+      it "destroys the course" do
+        expect(Course.exists?(course.id)).to be true
+
+        expect {
+          delete course_path(course)
+        }.to change(Course, :count).by(-1)
+
+      end
+
+      it "redirect to courses index" do
+        expect(Course.exists?(course.id)).to be true
+        delete course_path(course)
+
+        expect(response).to redirect_to(courses_path)
       end
     end
   end

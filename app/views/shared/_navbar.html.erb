@@ -1,0 +1,69 @@
+<%# app/views/shared/_navbar.html.erb %>
+<nav class="bg-white border-b border-gray-100 px-6 flex items-center justify-between h-16">
+
+  <%# Logo %>
+  <%= link_to root_path, class: "flex items-center gap-2.5 no-underline" do %>
+    <div class="w-8 h-8 bg-emerald-500 rounded-md flex items-center justify-center">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <circle cx="12" cy="19" r="2"/><path d="M12 17V3l4 4"/>
+      </svg>
+    </div>
+    <span class="text-base font-medium text-gray-900 tracking-tight">
+      Tee<span class="text-emerald-500">Time</span>
+    </span>
+  <% end %>
+
+  <%# Nav links %>
+  <div class="flex items-center gap-1">
+    <%= link_to "Courses", courses_path,
+          class: "text-sm px-3 py-1.5 rounded-lg transition-colors
+                  #{current_page?(courses_path) ?
+                    'text-emerald-700 bg-emerald-50 font-medium' :
+                    'text-gray-500 hover:bg-gray-50 hover:text-gray-900'}" %>
+
+    <% if user_signed_in? %>
+      <%= link_to "Courses", courses_path,
+            class: "text-sm px-3 py-1.5 rounded-lg transition-colors
+                    #{current_page?(courses_path) ?
+                      'text-emerald-700 bg-emerald-50 font-medium' :
+                      'text-gray-500 hover:bg-gray-50 hover:text-gray-900'}" %>
+    <% end %>
+
+    <%= link_to "About", '#',
+          class: "text-sm px-3 py-1.5 rounded-lg transition-colors
+                  #{current_page?() ?
+                    'text-emerald-700 bg-emerald-50 font-medium' :
+                    'text-gray-500 hover:bg-gray-50 hover:text-gray-900'}" %>
+  </div>
+  <%# Auth actions %>
+  <div class="flex items-center gap-2">
+    <% if user_signed_in? %>
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-full bg-emerald-50 flex items-center justify-center
+                    text-xs font-medium text-emerald-700">
+          <%= current_user.email.first(2).upcase %>
+        </div>
+        <span class="text-sm font-medium text-gray-900">
+          <%= current_user.email.split.first %>
+        </span>
+      </div>
+
+      <div class="w-px h-5 bg-gray-100 mx-1"></div>
+
+      <%= button_to destroy_user_session_path, method: :delete,
+            class: "text-sm text-gray-400 px-2.5 py-1 rounded-lg border-none
+                    bg-transparent hover:bg-gray-50 hover:text-gray-900
+                    transition-colors cursor-pointer" do %>
+        Log out
+      <% end %>
+    <% else %>
+      <%= link_to "Log in", new_user_session_path,
+            class: "text-sm text-gray-500 px-3.5 py-1.5 rounded-lg border
+                    border-gray-200 hover:bg-gray-50 hover:text-gray-900 transition-colors" %>
+
+      <%= link_to "Sign up", new_user_registration_path,
+            class: "text-sm text-white px-3.5 py-1.5 rounded-lg bg-emerald-500
+                    hover:bg-emerald-600 font-medium transition-colors" %>
+    <% end %>
+  </div>
+</nav>
