@@ -2,7 +2,7 @@ class CoursesController < ApplicationController
   skip_before_action :authenticate_user!, only: :index
   before_action :set_courses, only: %w(show edit update destroy)
   def index
-    @courses = Course.all
+    @pagy, @courses = pagy(Course.order(created_at: :desc))
   end
 
   def show; end

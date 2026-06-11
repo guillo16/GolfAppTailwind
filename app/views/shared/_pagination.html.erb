@@ -1,0 +1,92 @@
+<nav aria-label="Pagination"
+     class="mt-8 border border-neutral-300/70 shadow-sm rounded-lg px-2 py-1 bg-white">
+  <ul class="flex items-center justify-between">
+    <!-- Previous -->
+    <li class="flex-1">
+      <% if pagy.prev %>
+        <%= link_to pagy_url_for(pagy, pagy.prev),
+            class: "flex items-center space-x-2 py-2 px-4 rounded hover:bg-neutral-50" do %>
+
+          <span>Previous</span>
+        <% end %>
+      <% end %>
+    </li>
+    <!-- Pages -->
+    <li>
+      <div class="flex items-center">
+        <% pagy.series.each do |item| %>
+          <% if item == :gap %>
+            <span class="py-2 px-4 select-none">
+              …
+            </span>
+          <% elsif item == pagy.page %>
+
+            <span class="py-2 px-4 border-t-2 border-blue-500 text-blue-500">
+              <%= item %>
+            </span>
+          <% else %>
+            <%= link_to item,
+                pagy_url_for(pagy, item),
+                class: "py-2 px-4 border-t-2 border-transparent hover:bg-neutral-50" %>
+          <% end %>
+        <% end %>
+      </div>
+    </li>
+    <!-- Next -->
+    <li class="flex-1 flex justify-end">
+      <% if pagy.next %>
+        <%= link_to pagy_url_for(pagy, pagy.next),
+            class: "flex items-center space-x-2 py-2 px-4 rounded hover:bg-neutral-50" do %>
+          <span>Next</span>
+        <% end %>
+      <% end %>
+    </li>
+  </ul>
+</nav>
+
+
+  <!-- <div class="xl:pl-4 xl:pr-2 xl:pb-4 xl:pt-1 relative xl:block hidden mt-8" data-controller="prevent"> -->
+    <!-- <nav aria-label="Page navgiation" class="text-neutral-500 sm:text-sm text-base font-medium dark:text-neutral-300  w-auto py-1 md:border md:border-neutral-300/70 md:shadow-sm shadow-neutral-300/20 rounded-lg px-2 dark:shadow-neutral-950/50 dark:bg-neutral-900/90 dark:border-neutral-700/80 dark:focus:ring-neutral-600/30 dark:focus:border-neutral-600 bg-white font-system"> -->
+      <!-- <ul class="flex items-center sm:justify-between justify-center"> -->
+        <!-- <li class="flex-1 flex justify-start items-center sm:w-auto w-full"> -->
+          <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="flex justify-center items-center space-x-2 py-2 px-4 rounded hover:bg-neutral-50/50 group hover:text-[var(--dynamic-color)] sm:w-auto w-full sm:bg-transparent bg-neutral-50 sm:mb-0 mb-3 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200"> -->
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="w-4 h-4 text-neutral-400 group-hover:text-[var(--dynamic-color)] dark:group-hover:text-neutral-200" variant="outline"> -->
+              <!-- <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0 6.75 6.75M4.5 12l6.75-6.75"></path> -->
+            <!-- </svg> -->
+            <!-- <span>Previous</span> -->
+          <!-- </a> -->
+        <!-- </li> -->
+        <!-- <div class="flex items-center justify-center sm:w-auto w-full sm:text-sm text-lg"> -->
+          <!-- <li> -->
+            <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="py-2 px-4 block border-t-2 border-transparent rounded hover:bg-neutral-50/50 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200">1</a> -->
+          <!-- </li> -->
+          <!-- <li> -->
+            <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="py-2 px-4 border-t-2 block border-[var(--dynamic-color)] hover:bg-neutral-50/50 text-[var(--dynamic-color)] dark:text-[var(--dynamic-color)] dark:border-[var(--dynamic-color)] dark:hover:bg-[var(--dynamic-color)]/30">2</a> -->
+          <!-- </li> -->
+          <!-- <li> -->
+            <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="py-2 px-4 block border-t-2 border-transparent rounded hover:bg-neutral-50/50 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200">3</a> -->
+          <!-- </li> -->
+          <!-- <li> -->
+            <!-- <span class="py-2 px-4 block border-t-2 border-transparent rounded pointer-events-none select-none">…</span> -->
+          <!-- </li> -->
+          <!-- <li> -->
+            <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="py-2 px-4 block border-t-2 border-transparent rounded hover:bg-neutral-50/50 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200">8</a> -->
+          <!-- </li> -->
+          <!-- <li> -->
+            <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="py-2 px-4 block border-t-2 border-transparent rounded hover:bg-neutral-50/50 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200">9</a> -->
+          <!-- </li> -->
+          <!-- <li> -->
+            <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="py-2 px-4 block border-t-2 border-transparent rounded hover:bg-neutral-50/50 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200">10</a> -->
+          <!-- </li> -->
+        <!-- </div> -->
+        <!-- <li class="flex-1 flex justify-end items-center"> -->
+          <!-- <a href="#" data-action="click-&gt;prevent#prevent" class="flex justify-center items-center space-x-2 py-2 px-4 rounded hover:bg-neutral-50/50 group hover:text-[var(--dynamic-color)] sm:w-auto w-full sm:bg-transparent bg-neutral-50 sm:mt-0 mt-3 dark:hover:bg-neutral-500/30 dark:hover:text-neutral-200"> -->
+            <!-- <span>Next</span> -->
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon" class="w-4 h-4 text-neutral-400 group-hover:text-[var(--dynamic-color)] dark:group-hover:text-neutral-200" variant="outline"> -->
+              <!-- <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0-6.75-6.75M19.5 12l-6.75 6.75"></path> -->
+            <!-- </svg> -->
+          <!-- </a> -->
+        <!-- </li> -->
+      <!-- </ul> -->
+    <!-- </nav> -->
+  <!-- </div> -->

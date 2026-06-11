@@ -4,4 +4,6 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   has_many :courses, dependent: :destroy
+  has_many :bookings, dependent: :destroy
+  has_many :booked_slots, through: :bookings, source: :slot
 end

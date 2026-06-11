@@ -55,7 +55,7 @@
     <% if @course.user == current_user %>
       <div>
         <%= link_to 'Edit course', edit_course_path(@course), class: 'bg-purple-600 py-2 px-8 rounded-lg' %>
-        <%= link_to 'Destroy course', '#', class: 'bg-red-600 py-2 px-8 rounded-lg' %>
+        <%= link_to "Delete",course_path(@course), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: 'bg-red-600 py-2 px-8 rounded-lg' %>
       </div>
     <% end %>
   <% end %>
