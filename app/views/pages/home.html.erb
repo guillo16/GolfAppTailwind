@@ -1,29 +1,36 @@
-<div class=" h-screen bg-[url('https://images.unsplash.com/photo-1500932334442-8761ee4810a7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover p-100 w-full">
-  <h2 class="font-bold text-center text-3xl">Hello word</h2>
+<div class="min-h-screen flex flex-col md:flex-row bg-white">
+<%# Image — top on mobile, left on desktop %>
+  <div class="w-full md:w-1/2 h-64 md:h-screen">
+    <img src="https://www.baltana.com/files/wallpapers-23/Brooks-Koepka-Wallpaper-1000x666-59841.jpg" alt="Golf course" class="w-full h-full object-cover">
+  </div>
+  <%# Text — below on mobile, right on desktop, always centered %>
+  <div class="w-full md:w-1/2 flex items-center justify-center px-8 py-12">
+    <div class="text-center max-w-sm">
+      <h2 class="font-bold text-3xl text-gray-900 mb-3">Hello world</h2>
+      <p class="text-gray-500 text-base  mb-6">
+        This is the best app to book your tee time
+      </p>
+      <%= link_to 'Book now', courses_path, class: 'link text-white py-3 px-6 bg-emerald-800 rounded-lg' %>
+    </div>
+  </div>
 </div>
 <div class="container mx-auto">
-  <h2 class="mt-8 mb-8 text-center">Hola como estas</h2>
-</div>
-<div class="container mx-auto">
-  <div class="grid grid-cols-4 gap-4">
-    <div>
-      <img class="w-100 h-50 rounded-lg" src="https://images.unsplash.com/photo-1605144884374-ecbb643615f6?q=80&w=992&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
-    </div>
-    <div>
-      <img class="w-100 h-50 rounded-lg" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
-    </div>
-    <div>
-      <img class="w-100 h-50 rounded-lg" src="https://images.unsplash.com/photo-1605144884374-ecbb643615f6?q=80&w=992&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
-    </div>
-    <div>
-      <img class="w-100 h-50 rounded-lg" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
-    </div>
-    <div>
-      <img class="w-100 h-50 rounded-lg" src="https://images.unsplash.com/photo-1605144884374-ecbb643615f6?q=80&w=992&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
-    </div>
-    <div>
-      <img class="w-100 h-50 rounded-lg" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
-    </div>
+  <h2 class="py-24 text-center font-bold text-3xl">Main courses</h2>
+  <div class="grid px-6 xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 gap-y-6">
+    <% @courses.each do |course| %>
+      <%= link_to course_path(course) do %>
+        <div class="w-100 rounded-lg shadow-lg">
+          <%= image_tag url_for(course.photo), class:"rounded-t-lg" %>
+          <div class="py-4 px-2">
+            <h2 class="font-bold"><%= course.title %></h2>
+            <p><%= course.description %></p>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+   <div class="mt-8 flex justify-center">
+    <%= render "shared/pagination", pagy: @pagy %>
   </div>
 </div>
 

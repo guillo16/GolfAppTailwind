@@ -1,0 +1,83 @@
+<%# app/views/slots/_available_slots.html.erb %>
+<% if slots.any? %>
+  <div class="text-center py-12 text-gray-400">
+    <p class="text-sm text-gray-500 mb-3">  <%= pagy.count %> slots available</p>
+  </div>
+  <div class="px-24 py-8 grid xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 gap-y-8">
+    <% slots.each do |slot| %>
+      <div class="border border-gray-100 rounded-xl px-4 py-3 hover:border-emerald-200
+                  transition-colors rounded-lg shadow-md bg-white ">
+        <p class="text-xl font-bold text-gray-900 mb-4 text-center">
+          <%= slot.formatted_time %>
+        </p>
+        <div class="flex justify-between gap-4 mb-6">
+          <span class="text-sm text-gray-400">
+            <%= slot.spots_remaining %> spot<%= slot.spots_remaining == 1 ? "" : "s" %> left
+          </span>
+          <span class="text-sm font-medium text-emerald-600">
+            $<%= slot.price %>
+          </span>
+        </div>
+        <% if user_signed_in? %>
+  <%= button_to "Book",
+        course_slot_bookings_path(course, slot),
+        method: :post,
+        data: { turbo: false },
+        class: "bg-emerald-800 text-white text-sm px-4 py-1.5
+                rounded-lg hover:bg-emerald-600 transition-colors w-full cursor-pointer" %>
+<% else %>
+  <%= link_to "Log in to book", new_user_session_path,
+        class: "text-sm text-emerald-600 hover:underline" %>
+<% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <%# Pagination — only show if more than one page %>
+  <% if pagy.pages > 1 %>
+    <div class="flex items-center justify-center gap-2 mt-8">
+      <% if pagy.prev %>
+        <%= link_to course_available_slots_path(course, date: @selected_date, page: pagy.prev),
+              data: { turbo_frame: "slots_frame" },
+              class: "px-3 py-1.5 text-sm border border-gray-200 rounded-lg
+                      text-gray-500 hover:bg-gray-50 transition-colors" do %>
+          &larr; Prev
+        <% end %>
+      <% end %>
+
+      <% pagy.series.each do |item| %>
+        <% if item == :gap %>
+          <span class="px-2 text-gray-300">...</span>
+        <% elsif item == pagy.page %>
+          <span class="px-3 py-1.5 text-sm bg-emerald-800 text-white rounded-lg font-medium">
+            <%= item %>
+          </span>
+        <% else %>
+          <%= link_to item,
+                course_available_slots_path(course, date: @selected_date, page: item),
+                data: { turbo_frame: "slots_frame" },
+                class: "px-3 py-1.5 text-sm border border-gray-200 rounded-lg
+                        text-gray-500 hover:bg-gray-50 transition-colors" %>
+        <% end %>
+      <% end %>
+
+      <% if pagy.next %>
+        <%= link_to course_available_slots_path(course, date: @selected_date, page: pagy.next),
+              data: { turbo_frame: "slots_frame" },
+              class: "px-3 py-1.5 text-sm border border-gray-200 rounded-lg
+                      text-gray-500 hover:bg-gray-50 transition-colors" do %>
+          Next &rarr;
+        <% end %>
+      <% end %>
+    </div>
+
+    <p class="text-center text-xs text-gray-400 mt-2">
+      Page <%= pagy.page %> of <%= pagy.pages %>
+    </p>
+  <% end %>
+
+<% else %>
+  <div class="text-center py-12 text-gray-400">
+    <p class="text-sm">No slots available for this date</p>
+  </div>
+<% end %>

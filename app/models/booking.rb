@@ -3,13 +3,17 @@ class Booking < ApplicationRecord
   belongs_to :slot
   belongs_to :user
 
-  enum :status, { confirmed:  0, cancelled:  1}
+  enum :status, { pending:  0, confirmed:  1, cancelled: 2 }
 
   validates :slot_id, uniqueness: {scope: :user_id, message: "you already have a booking for this slot"}
   validate :slot_must_be_available, on: :create
   validate :cancellation_deadline, on: :update, if: :status_changed_to_cancelled?
 
   scope :upcoming, -> { joins(:slot).where("slots.date >= ?", Date.today).order("slots.date, slots.start_time") }
+
+  def deposit_percentage
+    50
+  end
 
   def cancellable?
     confirmed? && slot.date > Date.today

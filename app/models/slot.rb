@@ -12,7 +12,12 @@ class Slot < ApplicationRecord
   validate :date_cannot_be_in_the_past
 
   scope :upcoming,  -> { where("date >= ?", Date.today).order(:date, :start_time) }
-  scope :available, -> { joins(:bookings).where("bookings.status = 0").group("slots.id").having("COUNT(bookings.id) < slots.capacity").or(where.missing(:bookings)) }
+  scope :available, -> {
+  left_joins(:bookings)
+    .where("bookings.status = 0 OR bookings.id IS NULL")
+    .group("slots.id")
+    .having("COUNT(bookings.id) < slots.capacity")
+}
   scope :for_date,  ->(date) { where(date: date).order(:start_time) }
 
   def available?

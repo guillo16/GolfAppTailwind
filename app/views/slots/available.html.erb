@@ -1,0 +1,3 @@
+<%= turbo_frame_tag "slots_frame" do %>
+  <%= render "slots/available_slots", slots: @slots, course: @course , pagy: @pagy %>
+<% end %>

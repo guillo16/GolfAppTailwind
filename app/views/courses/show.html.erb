@@ -1,10 +1,52 @@
-<h2 class="font-bold text-3xl text-center py-8"><%= @course.title %></h2>
-<div class="px-24">
-  <%= image_tag url_for(@course.photo), class:"" %>
+<div class="px-24 pt-24 flex justify-between items-center pt-24">
+  <h2 class="font-bold text-3xl pb-2"><%= @course.title %></h2>
+  <div class="flex">
+    <p class="text-sm text-gray-700 mr-3"><i class="fa-solid fa-upload"></i> - Share</p>
+    <p class="text-sm text-gray-700"><i class="fa-regular fa-heart"></i> - Save</p>
+  </div>
+</div>
+
+<div class="px-24 grid grid-cols-4 gap-x-4 content-end">
+  <div class="col-span-2 row-span-3">
+    <%= image_tag url_for(@course.photo), class:"rounded-lg h-full" %>
+  </div>
+  <div class="">
+    <img class="h-full" src="https://images.unsplash.com/photo-1632946269126-0f8edbe8b068?q=80&w=1131&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+  </div>
+  <div>
+    <img class="h-full rounded-tr-lg" src="https://images.unsplash.com/photo-1596782680712-caf5530d2b3c?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+  </div>
+  <div class="">
+    <img class="h-full pt-4" src="https://images.unsplash.com/photo-1501520158826-76df880863a3?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+  </div>
+  <div>
+    <img class="h-full rounded-br-lg pt-4" src="https://images.unsplash.com/photo-1500948814185-c95ddc695d23?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="">
+  </div>
 </div>
 <div class="px-24 py-8 flex flex-col lg:flex-row">
   <div class="lg:w-[70%] pr-8">
-    <h3 class="font-bold text-2xl mb-4">A very long title of description of the field</h3>
+    <h3 class="font-bold text-2xl mb-2">A very long title of description of the field</h3>
+    <div class="flex items-center">
+      <p class="text-sm text-gray-800"> <span class="font-bold">Holes:</span>36</p>
+      <p class="text-sm text-gray-800 px-3"><span class="font-bold">Slope Rating: </span> 72.0 hp </p>
+      <p class="text-sm text-gray-800"><span class="font-bold">Length: </span> 7300 yd </p>
+    </div>
+    <div class="px-4 py-5 flex items-baseline">
+      <div class="text-center mr-4">
+        <p class="text-lg font-bold">4.89</p>
+        <div class="text-xs font-bold">
+          <i class="fa-solid fa-star text-xs"></i>
+          <i class="fa-solid fa-star text-xs"></i>
+          <i class="fa-solid fa-star text-xs"></i>
+          <i class="fa-solid fa-star text-xs"></i>
+          <i class="fa-solid fa-star text-xs"></i>
+        </div>
+      </div>
+      <div class="text-center">
+        <p class="text-lg font-bold mt-1">434</p>
+        <p class="text-sm font-bold">Reviews</p>
+      </div>
+    </div>
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Vero totam, soluta consequatur
       suscipit blanditiis aliquid officiis repellat aperiam dolores corporis in ad nulla aspernatu
       r voluptate repudiandae quo. Ex, quia blanditiis.A very long title of description of the field
@@ -18,37 +60,44 @@
     <p><%= @course.description %></p>
   </div>
   <div class="lg:w-[30%]">
-    <div class="bg-white p-8 w-100">
-      <div class="text-center mb-8">
-        <h1 class="text-1xl font-bold text-gray-900">Booking</h1>
-        <p class="text-gray-500 mt-2">Sign up</p>
+    <div class="max-w-3xl mx-auto px-8 py-8 bg-white shadow-md rounded-lg text-center">
+      <%# Date picker %>
+      <div class="mb-6"
+        data-controller="datepicker"
+        data-datepicker-input-target="input"
+        data-datepicker-form-target="form">
+
+        <h2 class="text-base font-bold text-gray-900 mb-3">Select a date</h2>
+
+        <%= form_with url: course_available_slots_path(@course),
+                      method: :get,
+                      id: "slots-form",
+                      data: {
+                        turbo_frame: "slots_frame",
+                        datepicker_target: "form"
+                      } do |f| %>
+          <%= f.date_field :date,
+                id: "date-picker",
+                value: @selected_date,
+                min: Date.today,
+                data: { datepicker_target: "input" },
+                class: "w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm
+                        focus:outline-none focus:ring-2 focus:ring-emerald-800
+                        cursor-pointer" %>
+        <% end %>
+
       </div>
-      <%= form_for('#', as: '#', url: '#', html: { class: "space-y-6" }) do |f| %>
-        <div class="field">
-          <%= f.label :email, class: "block text-sm font-medium text-gray-700 mb-2" %>
-          <%= f.email_field :email,
-              autofocus: true,
-              autocomplete: "email",
-              class: "w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" %>
-        </div>
-        <div class="field">
-          <p><%= f.label :password %></p>
-          <% if @minimum_password_length %>
-            <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-          <% end %>
-          <p><%= f.password_field :password, autocomplete: "new-password", class: "w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" %></p>
-        </div>
-        <div class="field">
-          <p><%= f.label :password_confirmation %></p>
-          <p><%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-purple-500 focus:ring-2 focus:ring-purple-200 outline-none transition" %></p>
-        </div>
-        <div class="actions">
-          <%= f.submit "Sign up",
-              class: "w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition duration-200 cursor-pointer" %>
-        </div>
-      <% end %>
+
+      <%# Slots — loaded via Turbo Frame %>
+
+
     </div>
   </div>
+</div>
+<div>
+  <%= turbo_frame_tag "slots_frame" do %>
+    <%= render "slots/available_slots", slots: @slots, course: @course, pagy: @pagy %>
+  <% end %>
 </div>
 <div class="px-24 py-8">
   <% if user_signed_in? %>
@@ -56,6 +105,9 @@
       <div>
         <%= link_to 'Edit course', edit_course_path(@course), class: 'bg-purple-600 py-2 px-8 rounded-lg' %>
         <%= link_to "Delete",course_path(@course), data: {turbo_method: :delete, turbo_confirm: "Are you sure?"}, class: 'bg-red-600 py-2 px-8 rounded-lg' %>
+        <%= link_to "Generate slots", new_course_slot_path(@course),
+        class: "text-sm bg-emerald-800 text-white px-4 py-2 rounded-lg
+                hover:bg-emerald-600 transition-colors" %>
       </div>
     <% end %>
   <% end %>

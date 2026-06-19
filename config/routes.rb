@@ -10,5 +10,24 @@ Rails.application.routes.draw do
   # root "posts#index"
   root to: "pages#home"
   get 'home', to: "pages#home"
-  resources :courses
+
+  resources :courses do
+    resources :slots, only: [:new, :create, :destroy] do
+      resources :bookings, only: [:create, :destroy]
+    end
+
+    # loads slots for a specific date via AJAX
+    get "slots/available", to: "slots#available", as: :available_slots
+  end
+
+  # player sees all their own bookings
+  resources :bookings, only: [:index, :show, :destroy] do
+    member do
+      get  :payment
+      post :confirm
+    end
+  end
+
+  # Stripe webhook
+  post "/webhooks/stripe", to: "webhooks#create"
 end

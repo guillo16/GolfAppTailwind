@@ -5,7 +5,12 @@ class CoursesController < ApplicationController
     @pagy, @courses = pagy(Course.order(created_at: :desc))
   end
 
-  def show; end
+  def show
+    @selected_date = params[:date]&.to_date || Date.today
+    @slots         = @course.slots
+                            .for_date(@selected_date)
+                            .available
+  end
 
   def new
     @course = Course.new
