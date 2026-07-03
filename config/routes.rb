@@ -28,6 +28,8 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :posts
+
   # Stripe webhook
   post "/webhooks/stripe", to: "webhooks#create"
 end

@@ -1,10 +1,10 @@
-<div class="min-h-screen flex flex-col md:flex-row bg-white">
+<div class="min-h-screen flex flex-col lg:flex-row bg-white">
 <%# Image — top on mobile, left on desktop %>
-  <div class="w-full md:w-1/2 h-64 md:h-screen">
+  <div class="w-full lg:w-1/2 h-100 lg:h-screen mt-16">
     <img src="https://www.baltana.com/files/wallpapers-23/Brooks-Koepka-Wallpaper-1000x666-59841.jpg" alt="Golf course" class="w-full h-full object-cover">
   </div>
   <%# Text — below on mobile, right on desktop, always centered %>
-  <div class="w-full md:w-1/2 flex items-center justify-center px-8 py-12">
+  <div class="w-full h-100 lg:h-screen lg:w-1/2 flex items-center justify-center px-8 py-12">
     <div class="text-center max-w-sm">
       <h2 class="font-bold text-3xl text-gray-900 mb-3">Hello world</h2>
       <p class="text-gray-500 text-base  mb-6">
@@ -15,25 +15,15 @@
   </div>
 </div>
 <div class="container mx-auto">
-  <h2 class="py-24 text-center font-bold text-3xl">Main courses</h2>
-  <div class="grid px-6 xs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 gap-y-6">
-    <% @courses.each do |course| %>
-      <%= link_to course_path(course) do %>
-        <div class="w-100 rounded-lg shadow-lg">
-          <%= image_tag url_for(course.photo), class:"rounded-t-lg" %>
-          <div class="py-4 px-2">
-            <h2 class="font-bold"><%= course.title %></h2>
-            <p><%= course.description %></p>
-          </div>
-        </div>
-      <% end %>
-    <% end %>
-  </div>
-   <div class="mt-8 flex justify-center">
-    <%= render "shared/pagination", pagy: @pagy %>
-  </div>
+  <%= render 'courses/course_cards', courses: @courses %>
 </div>
-
+<div class="container mx-auto">
+  <h2 class="py-24 text-center font-bold text-3xl">Latests News</h2>
+  <%= render 'posts/post_cards', posts: @posts %>
+</div>
+<div class="container mx-auto">
+  <%= render 'sponsors' %>
+</div>
 <% if user_signed_in? %>
 <%= link_to 'Log out', destroy_user_session_path, data: { turbo_method: :delete } %>
 <% end %>

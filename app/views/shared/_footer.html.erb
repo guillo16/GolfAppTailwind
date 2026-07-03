@@ -1,0 +1,154 @@
+<%# app/views/shared/_footer.html.erb %>
+<footer class="bg-white border-t border-gray-100 mt-24">
+  <div class="max-w-6xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+
+      <%# Brand %>
+      <div class="col-span-1 md:col-span-1">
+        <%= link_to root_path, class: "flex items-center gap-2.5 no-underline mb-4" do %>
+          <div class="w-8 h-8 bg-emerald-800 rounded-md flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="19" r="2"/><path d="M12 17V3l4 4"/>
+            </svg>
+          </div>
+          <span class="text-base font-medium text-gray-900 tracking-tight">
+            Tee<span class="text-emerald-800">Time</span>
+          </span>
+        <% end %>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          The easiest way to book your tee time at the best golf courses.
+        </p>
+
+        <%# Social links %>
+        <div class="flex items-center gap-4 mt-6">
+          <a href="#" class="text-gray-400 hover:text-emerald-600 transition-colors">
+            <i class="fa-brands fa-instagram text-lg"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-emerald-600 transition-colors">
+            <i class="fa-brands fa-x-twitter text-lg"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-emerald-600 transition-colors">
+            <i class="fa-brands fa-facebook text-lg"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-emerald-600 transition-colors">
+            <i class="fa-brands fa-youtube text-lg"></i>
+          </a>
+        </div>
+      </div>
+
+      <%# Explore %>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wider">
+          Explore
+        </h3>
+        <ul class="space-y-3">
+          <li>
+            <%= link_to "Courses", courses_path,
+                  class: "text-sm text-gray-400 hover:text-emerald-600 transition-colors" %>
+          </li>
+          <li>
+            <%= link_to "News", posts_path,
+                  class: "text-sm text-gray-400 hover:text-emerald-600 transition-colors" %>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-gray-400 hover:text-emerald-600 transition-colors">
+              Videos
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-gray-400 hover:text-emerald-600 transition-colors">
+              About us
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <%# Account %>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wider">
+          Account
+        </h3>
+        <ul class="space-y-3">
+          <% if user_signed_in? %>
+            <li>
+              <%= link_to "My bookings", bookings_path,
+                    class: "text-sm text-gray-400 hover:text-emerald-600 transition-colors" %>
+            </li>
+            <li>
+              <%= link_to "My courses", courses_path,
+                    class: "text-sm text-gray-400 hover:text-emerald-600 transition-colors" %>
+            </li>
+            <li>
+              <%= button_to destroy_user_session_path,
+                    method: :delete,
+                    class: "text-sm text-gray-400 hover:text-emerald-600
+                            transition-colors bg-transparent border-none
+                            cursor-pointer p-0" do %>
+                Log out
+              <% end %>
+            </li>
+          <% else %>
+            <li>
+              <%= link_to "Log in", new_user_session_path,
+                    class: "text-sm text-gray-400 hover:text-emerald-600 transition-colors" %>
+            </li>
+            <li>
+              <%= link_to "Sign up", new_user_registration_path,
+                    class: "text-sm text-gray-400 hover:text-emerald-600 transition-colors" %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+      <%# Contact %>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 mb-4 uppercase tracking-wider">
+          Contact
+        </h3>
+        <ul class="space-y-3">
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-envelope text-emerald-600 text-sm"></i>
+            <a href="mailto:hello@teetime.com"
+               class="text-sm text-gray-400 hover:text-emerald-600 transition-colors">
+              hello@teetime.com
+            </a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fa-solid fa-phone text-emerald-600 text-sm"></i>
+            <a href="tel:+1234567890"
+               class="text-sm text-gray-400 hover:text-emerald-600 transition-colors">
+              +1 234 567 890
+            </a>
+          </li>
+          <li class="flex items-start gap-2">
+            <i class="fa-solid fa-location-dot text-emerald-600 text-sm mt-0.5"></i>
+            <span class="text-sm text-gray-400">
+              123 Fairway Drive<br>Golf City, CA 90210
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <%# Bottom bar %>
+    <div class="border-t border-gray-100 pt-6 flex flex-col md:flex-row
+                items-center justify-between gap-4">
+      <p class="text-xs text-gray-400">
+        © <%= Date.today.year %> TeeTime. All rights reserved.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-xs text-gray-400 hover:text-emerald-600 transition-colors">
+          Privacy Policy
+        </a>
+        <a href="#" class="text-xs text-gray-400 hover:text-emerald-600 transition-colors">
+          Terms of Service
+        </a>
+        <a href="#" class="text-xs text-gray-400 hover:text-emerald-600 transition-colors">
+          Cookie Policy
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+<div class="lg:grid lg:grid-cols-3 gap-x-4 content-end px-6">
+  <div class="col-span-2 row-span-3">
+    <% featured = @posts.first %>
+      <% if featured %>
+        <%= link_to post_path(featured), class: "group block mb-12" do %>
+          <%= image_tag url_for(featured.photo), class: "w-full h-full object-cover" %>
+          <div class="px-6 w-full">
+            <h2 class="font-bold text-2xl md:text-3xl text-center py-2 md:py-6"><%= featured.title %></h2>
+            <p class="text-sm md:text-xl text-center line-clamp-2"><%= featured.excerpt %></p>
+            <p class="text-center text-sm md:text-1xl text-blue-700 pb-6 pt-3"><%= featured.user.email %> - <%= featured.published_at.strftime("%B %d ") %></p>
+          </div>
+        <% end %>
+      <% end %>
+    <hr class="my-4 border-gray-400">
+  </div>
+  <div>
+    <% @posts.each do |post| %>
+      <%= link_to post_path(post), class: "group block" do %>
+        <div class="grid grid-cols-10 gap-4 items-center px-3 py-2">
+          <div class="col-span-7">
+            <h2 class="font-bold text-base  py-2 md:py-3 group-hover:text-emerald-600 transition-colors"><%= post.title %></h2>
+            <p class="text-xs md:text-sm text-blue-600 pb-3 pt-1"><%= post.user.email %> - <%= post.published_at.strftime("%B %d") %></p>
+          </div>
+          <%# Image — 30% = 3 cols %>
+          <div class="col-span-3 h-28 overflow-hidden">
+            <% if post.photo.attached? %>
+              <%= image_tag url_for(post.photo), class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+      <hr class="my-4 border-gray-400">
+    <% end %>
+  </div>
+</div>
