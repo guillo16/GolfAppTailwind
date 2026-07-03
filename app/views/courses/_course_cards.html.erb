@@ -1,0 +1,15 @@
+
+<h2 class="py-24 text-center font-bold text-3xl">Main courses</h2>
+<div class="grid px-6 grid-cols-1 gap-3 gap-y-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-4">
+  <% courses.each do |course| %>
+     <%= link_to course_path(course) do %>
+      <div class="rounded-lg shadow-lg">
+        <%= image_tag url_for(course.photo), class:"rounded-t-lg w-full" %>
+        <div class="py-4 px-2">
+          <h2 class="font-bold"><%= course.title %></h2>
+          <p><%= course.description %></p>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

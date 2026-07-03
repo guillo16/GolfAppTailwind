@@ -1,0 +1,60 @@
+<%= image_tag url_for(@post.photo), class:"w-full h-full h-screen object-contain" %>
+<div class="px-6 lg:px-48 py-24">
+  <h2 class="font-bold text-3xl pb-2"><%= @post.title %></h2>
+  <div class="flex py-4">
+    <p class="text-md text-gray-700 mr-3 font-bold"> <%= @post.user.email %></p>
+    <p class="text-md text-gray-300 mr-3 font-bold">|</p>
+    <p class="text-md text-gray-400"> <%= @post.published_at.strftime("%B %d ,%Y ") %></p>
+  </div>
+  <hr class="my-4 border-gray-200">
+  <div class="prose max-w-none">
+    <%# Rich text content %>
+    <div class="prose prose-emerald max-w-none prose-headings:font-bold prose-headings:text-gray-900 prose-p:text-gray-600 prose-p:leading-relaxed prose-a:text-emerald-600 prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900 prose-blockquote:border-emerald-500 prose-blockquote:text-gray-500 prose-code:text-emerald-600 prose-code:bg-gray-50 prose-code:px-1 prose-code:rounded">
+      <%= @post.content %>
+    </div>
+  </div>
+  <div class="flex items-center py-8">
+    <p class="pr-3 text-2xl">Share Story</p>
+    <i class="fa-brands fa-square-x-twitter text-3xl"></i>
+    <i class="fa-brands fa-square-facebook px-3 text-3xl"></i>
+    <i class="fa-brands fa-square-instagram text-3xl"></i>
+  </div>
+</div>
+<style>
+  /* app/assets/stylesheets/actiontext_custom.css */
+
+/* images inside rich text */
+action-text-attachment {
+  display: block;
+  margin: 2rem 0;
+}
+
+action-text-attachment figure {
+  margin: 0;
+}
+
+action-text-attachment img {
+
+}
+
+/* hide filename and size caption */
+.attachment__caption {
+  display: none;
+}
+
+/* full width images when presentation is gallery */
+action-text-attachment[presentation=gallery] {
+  display: block;
+  width: 100%;
+}
+
+action-text-attachment[presentation=gallery] img {
+  width: 90%;
+  max-height: 500px;
+  object-fit: cover;
+  margin: 0 auto;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+</style>
+<%# Rich text content — images render automatically %>
